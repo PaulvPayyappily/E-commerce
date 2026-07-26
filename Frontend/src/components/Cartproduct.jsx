@@ -8,7 +8,7 @@ const Cartproduct = ({ item , onQuantityChange ,onProductremoval }) => {
 
   const updateQuantity = async (id, qty) => {
   try {
-    const res = await fetch('http://localhost:5000/quantity', {
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/quantity`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id, qty })
@@ -48,7 +48,7 @@ const removeProduct = async (productId) => {
   const token = localStorage.getItem('jsonwebtoken');
 
   try {
-    const resdata = await fetch('http://localhost:5000/removeproduct', {
+    const resdata = await fetch(`${import.meta.env.VITE_API_URL}/removeproduct`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

@@ -17,7 +17,7 @@ const Cart = () => {
         const token = localStorage.getItem('jsonwebtoken');
         try {
 
-            const resdata = await fetch('http://localhost:5000/getcartproducts', {
+            const resdata = await fetch(`${import.meta.env.VITE_API_URL}/getcartproducts`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',

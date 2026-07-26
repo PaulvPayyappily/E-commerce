@@ -1,4 +1,4 @@
-import { data, useNavigate } from "react-router-dom";
+import {  useNavigate } from "react-router-dom";
 import Cards from "../components/Cards";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
@@ -16,7 +16,7 @@ export default function Home(){
 
         try {
            
-          const verifyRes = await fetch('http://localhost:5000/verify', {
+          const verifyRes = await fetch(`${import.meta.env.VITE_API_URL}/verify`, {
 
                 method: 'GET',
                 headers: {
@@ -41,17 +41,17 @@ export default function Home(){
       }
     };
 
-    useEffect(()=>{
-
+    useEffect(() => {
         verifyToken();
 
-    fetch('http://localhost:5000/getproducts')
-        .then(res => res.json())
-        .then(data => setItems(data.products)) 
-      .catch(error => console.error("Error fetching data:", error));
-      console.log(data)
-      console.log(data.products)
-    },[])
+        fetch(`${import.meta.env.VITE_API_URL}/getproducts`)
+            .then(res => res.json())
+            .then(data => {
+                setItems(data.products);
+                console.log("Fetched products:", data.products); // Successfully logs the data here!
+            }) 
+            .catch(error => console.error("Error fetching data:", error));
+    }, []);
 
     return(
         <>

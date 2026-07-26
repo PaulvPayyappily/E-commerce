@@ -12,7 +12,7 @@ const Contact = () => {
     const token = localStorage.getItem('jsonwebtoken')
 
     try {
-      const verifyres = await fetch('http://localhost:5000/verify',{
+      const verifyres = await fetch(`${import.meta.env.VITE_API_URL}/verify`,{
 
         method:'GET',
         headers:{

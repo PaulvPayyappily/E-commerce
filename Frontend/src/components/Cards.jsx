@@ -8,7 +8,7 @@ export default function Cards({item}){
   try {
     const token = localStorage.getItem('jsonwebtoken');
 
-    const res = await fetch(`http://localhost:5000/addtocart`, {
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/addtocart`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

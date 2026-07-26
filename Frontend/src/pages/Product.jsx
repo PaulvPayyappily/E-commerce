@@ -14,7 +14,7 @@ const Product = () => {
         const token = localStorage.getItem('jsonwebtoken');
 
         try {
-            const verifyRes = await fetch('http://localhost:5000/verify', {
+            const verifyRes = await fetch(`${import.meta.env.VITE_API_URL}/verify`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -43,7 +43,7 @@ const Product = () => {
 
         verifyToken()
 
-        fetch(`http://localhost:5000/getproduct/${id}`)  
+        fetch(`${import.meta.env.VITE_API_URL}/getproduct/${id}`)  
             .then(res => res.json())
             .then(data => setProduct(data.product))  
             .catch(error => console.error("Error fetching product:", error));

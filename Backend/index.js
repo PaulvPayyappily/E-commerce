@@ -4,6 +4,7 @@ const pool = require('./db');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const authenticate = require('./middleware/authenticate');
+const seedProducts = require('./seed');
 
 const app = express();
 const PORT = 5000;
@@ -15,11 +16,10 @@ app.use(express.json());
 
 
 app.post('/signup', async (req, res) => {
-  const { name, emails,phone_number, password } = req.body;
+  const { name, email,phone_number, password } = req.body;
 
   try {
     const hashedPassword = await bcrypt.hash(password, 10);
-    const email=emails.toLowerCase()
 
     const result = await pool.query(
       'INSERT INTO users (name, email,phone_number, password) VALUES ($1, $2, $3, $4) RETURNING *',
@@ -66,15 +66,11 @@ app.post('/signin', async (req, res) => {
 
 
 app.get('/getproducts', async (req, res) => {
-
   try {
-    const result = await pool.query('SELECT * FROM products ');
-
-    if (result.rows.length === 0) {
-      return res.status(400).json({ error: 'No products' });
-    }
-
-    res.status(200).json({products: result.rows});
+    const result = await pool.query('SELECT * FROM products');
+    
+    // Instead of throwing an error, just return an empty array!
+    res.status(200).json({ products: result.rows });
 
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -191,6 +187,20 @@ app.post('/removeproduct', authenticate , async (req, res) => {
 
 
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+const startServer = async () => {
+  try {
+    // 1. Seed the database first
+    console.log("Checking database seed status...");
+    await seedProducts(); 
+    
+    // 2. Start the server ONLY after the database is ready
+    app.listen(PORT, () => {
+      console.log(`Server running on http://localhost:${PORT}`);
+    });
+  } catch (err) {
+    console.error("Fatal error during server startup:", err);
+  }
+};
+
+// 3. Trigger the function
+startServer();
